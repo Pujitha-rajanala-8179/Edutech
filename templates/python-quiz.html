@@ -116,6 +116,8 @@
     text-align:center;
   }
 </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/quiz.css') }}">
 </head>
 <body>
 
@@ -248,5 +250,6 @@ function calculateScore() {
 }
 </script>
 
+  <script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
 </body>
 </html>

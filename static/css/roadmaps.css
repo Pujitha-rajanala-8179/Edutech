@@ -1,0 +1,202 @@
+/* Roadmaps Component Stylesheet */
+.hero-section {
+  text-align: center;
+  padding: 50px 20px 30px;
+  background: linear-gradient(135deg, #e0f2fe, #ffffff);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.hero-section h1 {
+  font-size: 2.5rem;
+  color: #1a3d5d;
+  margin-bottom: 12px;
+}
+
+.hero-section p {
+  font-size: 1.1rem;
+  color: #475569;
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+
+.search-container {
+  max-width: 650px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 22px 14px 48px;
+  font-size: 1.05rem;
+  border: 2px solid #0077b6;
+  border-radius: 30px;
+  outline: none;
+  box-shadow: 0 4px 15px rgba(0, 119, 182, 0.15);
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  box-shadow: 0 6px 20px rgba(0, 119, 182, 0.25);
+  border-color: #0096c7;
+}
+
+.search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: #0077b6;
+}
+
+.filter-pills {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: #e2e8f0;
+  color: #334155;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.pill:hover, .pill.active {
+  background: #0077b6;
+  color: white;
+}
+
+.roadmap-grid {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+}
+
+.roadmap-card {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  border: 1px solid #e2e8f0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.roadmap-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #f1f5f9;
+  padding-bottom: 12px;
+}
+
+.card-header h2 {
+  font-size: 1.4rem;
+  color: #1a3d5d;
+}
+
+.badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.badge.frontend { background: #e0f2fe; color: #0369a1; }
+.badge.backend { background: #dcfce7; color: #15803d; }
+.badge.language { background: #fef3c7; color: #b45309; }
+.badge.database { background: #f3e8ff; color: #6b21a8; }
+
+.steps-list {
+  list-style: none;
+  margin: 15px 0 25px;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #0077b6;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.step-text strong {
+  display: block;
+  color: #1e293b;
+  font-size: 0.95rem;
+}
+
+.step-text span {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.action-btn {
+  flex: 1;
+  text-align: center;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.action-btn.primary {
+  background: #0077b6;
+  color: white;
+}
+
+.action-btn.primary:hover {
+  background: #023e8a;
+}
+
+.action-btn.secondary {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.action-btn.secondary:hover {
+  background: #e2e8f0;
+}
