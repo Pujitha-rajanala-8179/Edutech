@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduTech | Developer Learning Roadmaps</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f7fb;
+      color: #2c3e50;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(90deg, #1a3d5d, #0077b6);
+      color: white;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    nav a:hover, nav a.active {
+      color: #ffd700;
+    }
+
+    .hero-section {
+      text-align: center;
+      padding: 50px 20px 30px;
+      background: linear-gradient(135deg, #e0f2fe, #ffffff);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .hero-section h1 {
+      font-size: 2.5rem;
+      color: #1a3d5d;
+      margin-bottom: 12px;
+    }
+    .hero-section p {
+      font-size: 1.1rem;
+      color: #475569;
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+
+    /* Search & Filter Container */
+    .search-container {
+      max-width: 650px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 14px 22px 14px 48px;
+      font-size: 1.05rem;
+      border: 2px solid #0077b6;
+      border-radius: 30px;
+      outline: none;
+      box-shadow: 0 4px 15px rgba(0, 119, 182, 0.15);
+      transition: all 0.3s ease;
+    }
+    .search-input:focus {
+      box-shadow: 0 6px 20px rgba(0, 119, 182, 0.25);
+      border-color: #0096c7;
+    }
+    .search-icon {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.2rem;
+      color: #0077b6;
+    }
+
+    /* Filter Pills */
+    .filter-pills {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      padding: 8px 18px;
+      border-radius: 20px;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s ease;
+    }
+    .pill:hover, .pill.active {
+      background: #0077b6;
+      color: white;
+    }
+
+    /* Grid Layout */
+    .roadmap-grid {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+    }
+
+    .roadmap-card {
+      background: white;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .roadmap-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 12px;
+    }
+    .card-header h2 {
+      font-size: 1.4rem;
+      color: #1a3d5d;
+    }
+    .badge {
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .badge.frontend { background: #e0f2fe; color: #0369a1; }
+    .badge.backend { background: #dcfce7; color: #15803d; }
+    .badge.language { background: #fef3c7; color: #b45309; }
+    .badge.database { background: #f3e8ff; color: #6b21a8; }
+
+    .steps-list {
+      list-style: none;
+      margin: 15px 0 25px;
+    }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #0077b6;
+      color: white;
+      font-size: 0.85rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-text strong {
+      display: block;
+      color: #1e293b;
+      font-size: 0.95rem;
+    }
+    .step-text span {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+    }
+    .action-btn {
+      flex: 1;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+    .action-btn.primary {
+      background: #0077b6;
+      color: white;
+    }
+    .action-btn.primary:hover {
+      background: #023e8a;
+    }
+    .action-btn.secondary {
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+    .action-btn.secondary:hover {
+      background: #e2e8f0;
+    }
+
+    #noResults {
+      display: none;
+      text-align: center;
+      grid-column: 1 / -1;
+      padding: 50px 20px;
+    }
+    #noResults h3 {
+      font-size: 1.5rem;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    footer {
+      background: rgba(26, 61, 93, 0.95);
+      text-align: center;
+      padding: 18px;
+      margin-top: 60px;
+      color: white;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">EduTech</div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/roadmaps" class="active">Roadmaps</a>
+      <a href="/videos">Videos</a>
+      <a href="/quizzes">Quizzes</a>
+      <a href="/about">About</a>
+    </nav>
+  </header>
+
+  <section class="hero-section">
+    <h1>Developer Learning Roadmaps</h1>
+    <p>Follow structured step-by-step learning paths for modern programming languages and technologies.</p>
+
+    <!-- Live Search Bar -->
+    <div class="search-container">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="roadmapSearch" class="search-input" placeholder="Search coding language (e.g. Python, React, Java, C++, SQL)..." onkeyup="filterRoadmaps()">
+    </div>
+
+    <!-- Filter Category Pills -->
+    <div class="filter-pills">
+      <button class="pill active" onclick="filterCategory('all', this)">All Roadmaps</button>
+      <button class="pill" onclick="filterCategory('frontend', this)">Frontend</button>
+      <button class="pill" onclick="filterCategory('backend', this)">Backend</button>
+      <button class="pill" onclick="filterCategory('language', this)">Languages</button>
+      <button class="pill" onclick="filterCategory('database', this)">Databases</button>
+    </div>
+  </section>
+
+  <div class="roadmap-grid" id="roadmapGrid">
+
+    <!-- HTML5 -->
+    <div class="roadmap-card" data-category="frontend" data-keywords="html html5 markup web frontend">
+      <div>
+        <div class="card-header">
+          <h2>HTML5 Roadmap</h2>
+          <span class="badge frontend">Frontend</span>
+        </div>
+        <ul class="steps-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-text">
+              <strong>Web Fundamentals</strong>
+              <span>HTTP, Browsers, & DOM Tree Structure</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-text">
+              <strong>Elements & Forms</strong>
+              <span>Headings, Paragraphs, Inputs, Buttons, & Validation</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-text">
+              <strong>Semantic HTML5</strong>
+              <span>Header, Nav, Main, Article, Section, & Footer tags</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-text">
+              <strong>SEO & Accessibility</strong>
+              <span>Meta tags, ARIA attributes, and Screen reader support</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="card-actions">
+        <a href="/html" class="action-btn primary">Start Learning</a>
+        <a href="/html-quiz" class="action-btn secondary">Take Quiz</a>
+      </div>
+    </div>
+
+    <!-- CSS3 -->
+    <div class="roadmap-card" data-category="frontend" data-keywords="css css3 styling flexbox grid animation frontend">
+      <div>
+        <div class="card-header">
+          <h2>CSS3 Roadmap</h2>
+          <span class="badge frontend">Frontend</span>
+        </div>
+        <ul class="steps-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-text">
+              <strong>Selectors & Box Model</strong>
+              <span>Margin, Padding, Border, Box-sizing & Specificity</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-text">
+              <strong>Modern Layouts</strong>
+              <span>Flexbox alignment & CSS Grid 2D layouts</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-text">
+              <strong>Responsive Design</strong>
+              <span>Media queries, relative units (rem/em/vw/vh)</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-text">
+              <strong>Animations & UI Effects</strong>
+              <span>Transitions, Keyframe animations, glassmorphism</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="card-actions">
+        <a href="/css" class="action-btn primary">Start Learning</a>
+        <a href="/css-quiz" class="action-btn secondary">Take Quiz</a>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <div class="roadmap-card" data-category="language" data-keywords="javascript js es6 frontend backend language">
+      <div>
+        <div class="card-header">
+          <h2>JavaScript Roadmap</h2>
+          <span class="badge language">Language</span>
+        </div>
+        <ul class="steps-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-text">
+              <strong>Syntax & Variables</strong>
+              <span>let/const, Data Types, Operators, & Functions</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-text">
+              <strong>DOM & Event Handling</strong>
+              <span>Selecting elements, Event listeners, & Manipulation</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-text">
+              <strong>ES6+ Features</strong>
+              <span>Arrow functions, Destructuring, Spread, & Modules</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-text">
+              <strong>Asynchronous JS</strong>
+              <span>Callbacks, Promises, Async/Await, & Fetch API</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="card-actions">
+        <a href="/js" class="action-btn primary">Start Learning</a>
+        <a href="/js-quiz" class="action-btn secondary">Take Quiz</a>
+      </div>
+    </div>
+
+    <!-- Python -->
+    <div class="roadmap-card" data-category="language" data-keywords="python py backend scripting language data">
+      <div>
+        <div class="card-header">
+          <h2>Python Roadmap</h2>
+          <span class="badge language">Language</span>
+        </div>
+        <ul class="steps-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-text">
+              <strong>Basic Syntax & Data Types</strong>
+              <span>Variables, Lists, Tuples, Dicts, & Control Flow</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-text">
+              <strong>OOP Concepts</strong>
+              <span>Classes, Objects, Inheritance, & Encapsulation</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-text">
+              <strong>Web & Data Libraries</strong>
+              <span>Flask/Django frameworks, Pandas, & Requests</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-text">
+              <strong>Projects & Automation</strong>
+              <span>REST APIs, Web Scraping, & Automation Scripts</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="card-actions">
+        <a href="/python" class="action-btn primary">Start Learning</a>
+        <a href="/python-quiz" class="action-btn secondary">Take Quiz</a>
+      </div>
+    </div>
+
+    <!-- ReactJS -->
+    <div class="roadmap-card" data-category="frontend" data-keywords="react reactjs frontend component jsx hooks">
+      <div>
+        <div class="card-header">
+          <h2>React.js Roadmap</h2>
+          <span class="badge frontend">Frontend</span>
+        </div>
+        <ul class="steps-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-text">
+              <strong>JSX & Components</strong>
+              <span>Functional components, JSX syntax, & Props</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-text">
+              <strong>State & React Hooks</strong>
+              <span>useState, useEffect, useRef, & Custom Hooks</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-text">
+              <strong>Routing & State Management</strong>
+              <span>React Router, Context API, & Redux Toolkit</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-text">
+              <strong>Production & Frameworks</strong>
+              <span>Build tools (Vite/Webpack) & Next.js Framework</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="card-actions">
+        <a href="/react" class="action-btn primary">Start Learning</a>
+        <a href="/react-quiz" class="action-btn secondary">Take Quiz</a>
+      </div>
+    </div>
+
+    <!-- C Language -->
+    <div class="roadmap-card" data-category="language" data-keywords="c systems pointers memory lowlevel language">
+      <div>
+        <div class="card-header">
+          <h2>C Programming Roadmap</h2>
+          <span class="badge language">Language</span>
+        </div>
+        <ul class="steps-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-text">
+              <strong>C Basics</strong>
+              <span>Data Types, Operators, Conditionals, & Loops</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-text">
+              <strong>Arrays & Strings</strong>
+              <span>1D/2D Arrays, Character Arrays, & String.h</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-text">
+              <strong>Pointers & Memory</strong>
+              <span>Pointer arithmetic, malloc/free dynamic allocation</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-text">
+              <strong>Structures & Files</strong>
+              <span>Structs, Unions, & File I/O operations</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="card-actions">
+        <a href="/c" class="action-btn primary">Start Learning</a>
+        <a href="/c-quiz" class="action-btn secondary">Take Quiz</a>
+      </div>
+    </div>
+
+    <!-- C++ -->
+    <div class="roadmap-card" data-category="language" data-keywords="cpp c++ oop stl systems gamedev language">
+      <div>
+        <div class="card-header">
+          <h2>C++ Roadmap</h2>
+          <span class="badge language">Language</span>
+        </div>
+        <ul class="steps-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-text">
+              <strong>C++ Foundations</strong>
+              <span>Syntax, iostream, Functions, & References</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-text">
+              <strong>Object-Oriented Programming</strong>
+              <span>Classes, Polymorphism, Inheritance, & Encapsulation</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-text">
+              <strong>Standard Template Library (STL)</strong>
+              <span>Vectors, Maps, Sets, Iterators, & Algorithms</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-text">
+              <strong>Advanced C++</strong>
+              <span>Templates, Smart Pointers, Multi-threading</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="card-actions">
+        <a href="/videos" class="action-btn primary">Watch Tutorials</a>
+      </div>
+    </div>
+
+    <!-- Java -->
+    <div class="roadmap-card" data-category="backend" data-keywords="java spring oop backend enterprise language">
+      <div>
+        <div class="card-header">
+          <h2>Java Roadmap</h2>
+          <span class="badge backend">Backend</span>
+        </div>
+        <ul class="steps-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-text">
+              <strong>Java Syntax & OOP</strong>
+              <span>Classes, Methods, Interfaces, & Abstract Classes</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-text">
+              <strong>Collections & Streams</strong>
+              <span>List, Set, Map, Stream API, & Lambda expressions</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-text">
+              <strong>JVM & Multithreading</strong>
+              <span>Memory model, Garbage Collection, & Threads</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-text">
+              <strong>Spring Boot Ecosystem</strong>
+              <span>Spring MVC, Spring Data JPA, & REST Microservices</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="card-actions">
+        <a href="/videos" class="action-btn primary">Watch Tutorials</a>
+      </div>
+    </div>
+
+    <!-- SQL & Databases -->
+    <div class="roadmap-card" data-category="database" data-keywords="sql database mysql postgresql relational backend">
+      <div>
+        <div class="card-header">
+          <h2>SQL & Databases Roadmap</h2>
+          <span class="badge database">Database</span>
+        </div>
+        <ul class="steps-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-text">
+              <strong>Relational Fundamentals</strong>
+              <span>Tables, Primary/Foreign Keys, Schema design</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-text">
+              <strong>SQL Queries & Joins</strong>
+              <span>SELECT, WHERE, GROUP BY, INNER/LEFT JOINs</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-text">
+              <strong>Database Administration</strong>
+              <span>Indexes, Transactions (ACID), & Performance tuning</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-text">
+              <strong>NoSQL Integration</strong>
+              <span>MongoDB, Redis Caching, & ORMs</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="card-actions">
+        <a href="/videos" class="action-btn primary">Watch Tutorials</a>
+      </div>
+    </div>
+
+    <!-- No Results Fallback -->
+    <div id="noResults">
+      <h3>No roadmaps matched your search</h3>
+      <p>Try searching for Python, JavaScript, CSS, Java, C++, or SQL.</p>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2025 EduTech | Learn. Explore. Grow.
+  </footer>
+
+  <script>
+    let currentCategory = 'all';
+
+    function filterCategory(category, element) {
+      currentCategory = category;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      element.classList.add('active');
+      filterRoadmaps();
+    }
+
+    function filterRoadmaps() {
+      const query = document.getElementById('roadmapSearch').value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.roadmap-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const category = card.getAttribute('data-category');
+        const keywords = card.getAttribute('data-keywords').toLowerCase();
+        const title = card.querySelector('h2').innerText.toLowerCase();
+
+        const matchesCategory = (currentCategory === 'all' || category === currentCategory);
+        const matchesSearch = query === '' || keywords.includes(query) || title.includes(query);
+
+        if (matchesCategory && matchesSearch) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      const noResults = document.getElementById('noResults');
+      if (visibleCount === 0) {
+        noResults.style.display = 'block';
+      } else {
+        noResults.style.display = 'none';
+      }
+    }
+  </script>
+
+</body>
+</html>

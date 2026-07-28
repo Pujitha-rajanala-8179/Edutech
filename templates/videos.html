@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduTech | Video Tutorials</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(90deg, #1a3d5d, #0077b6);
+      color: white;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    nav a:hover, nav a.active {
+      color: #ffd700;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 8px;
+      color: #1a3d5d;
+      font-size: 2.2rem;
+    }
+    .subtitle {
+      text-align: center;
+      color: #555;
+      margin-bottom: 35px;
+      font-size: 1.05rem;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+    }
+
+    /* Video Card */
+    .video-card {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+    .video-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    /* Thumbnail Container & Play Overlay */
+    .thumbnail-wrapper {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      background: #000;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thumbnail-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.88;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    .video-card:hover .thumbnail-img {
+      transform: scale(1.06);
+      opacity: 0.98;
+    }
+
+    /* Red Play Button Icon Overlay */
+    .play-button {
+      position: absolute;
+      width: 60px;
+      height: 42px;
+      background: rgba(255, 0, 0, 0.9);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease, background 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+    .play-button::before {
+      content: "";
+      width: 0;
+      height: 0;
+      border-top: 9px solid transparent;
+      border-bottom: 9px solid transparent;
+      border-left: 16px solid white;
+      margin-left: 3px;
+    }
+    .video-card:hover .play-button {
+      background: #ff0000;
+      transform: scale(1.15);
+    }
+
+    .card-body {
+      padding: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+    }
+
+    .video-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #1a3d5d;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .video-card:hover .video-title {
+      color: #0077b6;
+    }
+
+    .yt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      background: #ff0000;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .video-card:hover .yt-btn {
+      background: #cc0000;
+      transform: scale(1.04);
+    }
+
+    footer {
+      background: rgba(26, 61, 93, 0.95);
+      text-align: center;
+      padding: 18px;
+      margin-top: 50px;
+      color: #ffffff;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .thumbnail-wrapper {
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">EduTech</div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/roadmaps">Roadmaps</a>
+      <a href="/videos" class="active">Videos</a>
+      <a href="/quizzes">Quizzes</a>
+      <a href="/about">About</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>Video Tutorials</h2>
+    <p class="subtitle">Click on any video preview or button below to open directly in YouTube.</p>
+
+    <div class="video-grid">
+
+      <!-- HTML -->
+      <a href="https://www.youtube.com/watch?v=UB1O30fR-EE" target="_blank" rel="noopener noreferrer" class="video-card">
+        <div class="thumbnail-wrapper">
+          <img src="https://img.youtube.com/vi/UB1O30fR-EE/hqdefault.jpg" alt="HTML & CSS Full Course" class="thumbnail-img">
+          <div class="play-button"></div>
+        </div>
+        <div class="card-body">
+          <span class="video-title">HTML & CSS Full Course</span>
+          <span class="yt-btn">▶ Watch on YouTube</span>
+        </div>
+      </a>
+
+      <!-- CSS -->
+      <a href="https://www.youtube.com/watch?v=1Rs2ND1ryYc" target="_blank" rel="noopener noreferrer" class="video-card">
+        <div class="thumbnail-wrapper">
+          <img src="https://img.youtube.com/vi/1Rs2ND1ryYc/hqdefault.jpg" alt="CSS Masterclass" class="thumbnail-img">
+          <div class="play-button"></div>
+        </div>
+        <div class="card-body">
+          <span class="video-title">CSS Masterclass</span>
+          <span class="yt-btn">▶ Watch on YouTube</span>
+        </div>
+      </a>
+
+      <!-- JavaScript -->
+      <a href="https://www.youtube.com/watch?v=3PHXvlpOkf4" target="_blank" rel="noopener noreferrer" class="video-card">
+        <div class="thumbnail-wrapper">
+          <img src="https://img.youtube.com/vi/3PHXvlpOkf4/hqdefault.jpg" alt="JavaScript Full Course" class="thumbnail-img">
+          <div class="play-button"></div>
+        </div>
+        <div class="card-body">
+          <span class="video-title">JavaScript Full Course</span>
+          <span class="yt-btn">▶ Watch on YouTube</span>
+        </div>
+      </a>
+
+      <!-- Python -->
+      <a href="https://www.youtube.com/watch?v=rfscVS0vtbw" target="_blank" rel="noopener noreferrer" class="video-card">
+        <div class="thumbnail-wrapper">
+          <img src="https://img.youtube.com/vi/rfscVS0vtbw/hqdefault.jpg" alt="Python Tutorial for Beginners" class="thumbnail-img">
+          <div class="play-button"></div>
+        </div>
+        <div class="card-body">
+          <span class="video-title">Python Tutorial for Beginners</span>
+          <span class="yt-btn">▶ Watch on YouTube</span>
+        </div>
+      </a>
+
+      <!-- React -->
+      <a href="https://www.youtube.com/watch?v=Ke90Tje7VS0" target="_blank" rel="noopener noreferrer" class="video-card">
+        <div class="thumbnail-wrapper">
+          <img src="https://img.youtube.com/vi/Ke90Tje7VS0/hqdefault.jpg" alt="React JS Crash Course" class="thumbnail-img">
+          <div class="play-button"></div>
+        </div>
+        <div class="card-body">
+          <span class="video-title">React JS Crash Course</span>
+          <span class="yt-btn">▶ Watch on YouTube</span>
+        </div>
+      </a>
+
+      <!-- C -->
+      <a href="https://www.youtube.com/watch?v=EjavYOFoJJ0" target="_blank" rel="noopener noreferrer" class="video-card">
+        <div class="thumbnail-wrapper">
+          <img src="https://img.youtube.com/vi/EjavYOFoJJ0/hqdefault.jpg" alt="C Programming Tutorial" class="thumbnail-img">
+          <div class="play-button"></div>
+        </div>
+        <div class="card-body">
+          <span class="video-title">C Programming Tutorial</span>
+          <span class="yt-btn">▶ Watch on YouTube</span>
+        </div>
+      </a>
+
+      <!-- C++ -->
+      <a href="https://www.youtube.com/watch?v=vLnPwxZdW4Y" target="_blank" rel="noopener noreferrer" class="video-card">
+        <div class="thumbnail-wrapper">
+          <img src="https://img.youtube.com/vi/vLnPwxZdW4Y/hqdefault.jpg" alt="C++ Full Course for Beginners" class="thumbnail-img">
+          <div class="play-button"></div>
+        </div>
+        <div class="card-body">
+          <span class="video-title">C++ Full Course for Beginners</span>
+          <span class="yt-btn">▶ Watch on YouTube</span>
+        </div>
+      </a>
+
+      <!-- Java -->
+      <a href="https://www.youtube.com/watch?v=eIrMbAQSU34" target="_blank" rel="noopener noreferrer" class="video-card">
+        <div class="thumbnail-wrapper">
+          <img src="https://img.youtube.com/vi/eIrMbAQSU34/hqdefault.jpg" alt="Java Programming Tutorial" class="thumbnail-img">
+          <div class="play-button"></div>
+        </div>
+        <div class="card-body">
+          <span class="video-title">Java Programming Tutorial</span>
+          <span class="yt-btn">▶ Watch on YouTube</span>
+        </div>
+      </a>
+
+      <!-- SQL -->
+      <a href="https://www.youtube.com/watch?v=HXV3zeQKqGY" target="_blank" rel="noopener noreferrer" class="video-card">
+        <div class="thumbnail-wrapper">
+          <img src="https://img.youtube.com/vi/HXV3zeQKqGY/hqdefault.jpg" alt="SQL & Databases Course" class="thumbnail-img">
+          <div class="play-button"></div>
+        </div>
+        <div class="card-body">
+          <span class="video-title">SQL & Databases Course</span>
+          <span class="yt-btn">▶ Watch on YouTube</span>
+        </div>
+      </a>
+
+      <!-- DSA -->
+      <a href="https://www.youtube.com/watch?v=8hly31xKLI0" target="_blank" rel="noopener noreferrer" class="video-card">
+        <div class="thumbnail-wrapper">
+          <img src="https://img.youtube.com/vi/8hly31xKLI0/hqdefault.jpg" alt="Data Structures & Algorithms" class="thumbnail-img">
+          <div class="play-button"></div>
+        </div>
+        <div class="card-body">
+          <span class="video-title">Data Structures & Algorithms</span>
+          <span class="yt-btn">▶ Watch on YouTube</span>
+        </div>
+      </a>
+
+      <!-- Git & GitHub -->
+      <a href="https://www.youtube.com/watch?v=RGOj5yH7evk" target="_blank" rel="noopener noreferrer" class="video-card">
+        <div class="thumbnail-wrapper">
+          <img src="https://img.youtube.com/vi/RGOj5yH7evk/hqdefault.jpg" alt="Git & GitHub Crash Course" class="thumbnail-img">
+          <div class="play-button"></div>
+        </div>
+        <div class="card-body">
+          <span class="video-title">Git & GitHub Crash Course</span>
+          <span class="yt-btn">▶ Watch on YouTube</span>
+        </div>
+      </a>
+
+      <!-- Node.js -->
+      <a href="https://www.youtube.com/watch?v=Oe421EPjeBE" target="_blank" rel="noopener noreferrer" class="video-card">
+        <div class="thumbnail-wrapper">
+          <img src="https://img.youtube.com/vi/Oe421EPjeBE/hqdefault.jpg" alt="Node.js & Express Tutorial" class="thumbnail-img">
+          <div class="play-button"></div>
+        </div>
+        <div class="card-body">
+          <span class="video-title">Node.js & Express Tutorial</span>
+          <span class="yt-btn">▶ Watch on YouTube</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <footer>
+    © 2025 EduTech | Learn. Explore. Grow.
+  </footer>
+
+</body>
+</html>
